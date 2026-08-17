@@ -38,47 +38,34 @@
        ヘッダー
     ========================= */
     header {
-      position: relative;
-      overflow: hidden;
-      padding: 55px 20px 70px;
-      text-align: center;
-      color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 20px 90px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #005b96,
+    #00a8cc,
+    #00c6e6
+  );
+}
 
-      background:
-        linear-gradient(
-          135deg,
-          rgba(0, 105, 148, 0.95),
-          rgba(0, 180, 216, 0.9)
-        );
-    }
+header h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: 4px;
+  text-shadow: 0 3px 8px rgba(0, 60, 90, 0.5);
+}
 
-    header::after {
-      content: "";
-      position: absolute;
-      left: -10%;
-      bottom: -35px;
-      width: 120%;
-      height: 70px;
-
-      background: #dff7ff;
-      border-radius: 50% 50% 0 0;
-    }
-
-    header h1 {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-size: 42px;
-      letter-spacing: 3px;
-      text-shadow: 0 3px 8px rgba(0, 70, 100, 0.4);
-    }
-
-    header p {
-      position: relative;
-      z-index: 1;
-      margin: 12px 0 0;
-      font-size: 17px;
-    }
+header p {
+  position: relative;
+  z-index: 2;
+  margin: 15px 0 0;
+  font-size: 18px;
+}
 
 
     /* =========================
@@ -132,7 +119,7 @@
     .creature-card img {
       display: block;
       width: 100%;
-      height: 350px;
+      height: 300px;
       object-fit: cover;
     }
 
