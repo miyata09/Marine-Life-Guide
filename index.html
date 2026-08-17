@@ -4,110 +4,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>海の生き物紹介サイト</title>
+
+  <title>海の生き物図鑑</title>
 
   <style>
-    /* 全体 */
+    /* =========================
+       全体
+    ========================= */
     * {
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      padding-bottom: 120px;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f5f5f5;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* ヘッダー */
+    body {
+      margin: 0;
+      padding-bottom: 130px;
+      font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.7;
+      color: #16425b;
+      background: linear-gradient(
+        to bottom,
+        #dff7ff 0%,
+        #eefbff 45%,
+        #ffffff 100%
+      );
+    }
+
+
+    /* =========================
+       ヘッダー
+    ========================= */
     header {
-      background-color: #440000;
-      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 55px 20px 70px;
       text-align: center;
-      padding: 30px 20px;
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(0, 105, 148, 0.95),
+          rgba(0, 180, 216, 0.9)
+        );
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      bottom: -35px;
+      width: 120%;
+      height: 70px;
+
+      background: #dff7ff;
+      border-radius: 50% 50% 0 0;
     }
 
     header h1 {
+      position: relative;
+      z-index: 1;
       margin: 0;
+      font-size: 42px;
+      letter-spacing: 3px;
+      text-shadow: 0 3px 8px rgba(0, 70, 100, 0.4);
     }
 
-    /* メイン */
+    header p {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      font-size: 17px;
+    }
+
+
+    /* =========================
+       メイン
+    ========================= */
     main {
-      max-width: 800px;
+      max-width: 1000px;
       margin: 40px auto;
       padding: 0 20px;
-      color: #cc0000;
     }
 
-    section {
+    .intro {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      margin-bottom: 10px;
+      color: #0077a8;
+      font-size: 30px;
+    }
+
+    .intro p {
+      margin: 0 auto;
+      max-width: 700px;
+    }
+
+
+    /* =========================
+       生き物カード
+    ========================= */
+    .creatures {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .creature-card {
+      overflow: hidden;
       background-color: white;
-      margin-bottom: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0, 100, 140, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .creature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 30px rgba(0, 100, 140, 0.25);
+    }
+
+    .creature-card img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
       padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
-    h2 {
+    .card-content h2 {
+      margin: 0 0 10px;
+      color: #0077a8;
+      font-size: 28px;
+    }
+
+    .card-content p {
+      margin: 0 0 15px;
+      color: #3b5f70;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      color: white;
+      background-color: #00a8cc;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+
+    /* =========================
+       海の豆知識
+    ========================= */
+    .info-box {
+      margin-top: 40px;
+      padding: 30px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(
+        135deg,
+        #0077a8,
+        #00b4d8
+      );
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0, 100, 140, 0.2);
+    }
+
+    .info-box h2 {
       margin-top: 0;
-      color: #cc0000;
+      font-size: 26px;
     }
 
-    /* フッター */
+    .info-box p {
+      margin-bottom: 0;
+    }
+
+
+    /* =========================
+       フッター
+    ========================= */
     footer {
       position: fixed;
+      z-index: 10;
       bottom: 0;
       left: 0;
       width: 100%;
       padding: 15px 20px;
-      background-color: #440000;
+
       color: white;
       text-align: center;
+
+      background-color: #005b7f;
+      box-shadow: 0 -3px 10px rgba(0, 80, 110, 0.2);
     }
 
     footer p {
-      margin: 0 0 8px;
+      margin: 0 0 7px;
+      font-size: 14px;
     }
 
     .social-links a {
       margin: 0 10px;
       color: white;
       text-decoration: none;
+      font-weight: bold;
     }
 
     .social-links a:hover {
-      color: #cc0000;
+      color: #8eeeff;
+    }
+
+
+    /* =========================
+       スマートフォン対応
+    ========================= */
+    @media (max-width: 700px) {
+
+      header {
+        padding: 40px 15px 60px;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+
+      header p {
+        font-size: 14px;
+      }
+
+      main {
+        margin-top: 25px;
+      }
+
+      .creatures {
+        grid-template-columns: 1fr;
+      }
+
+      .creature-card img {
+        height: 220px;
+      }
+
+      .intro h2 {
+        font-size: 25px;
+      }
     }
   </style>
 </head>
 
+
 <body>
 
+  <!-- ヘッダー -->
   <header>
-    <h1>海の生き物紹介サイト</h1>
+    <h1>🌊 海の生き物図鑑 🐬</h1>
+    <p>海には、まだまだ知らない生き物がいっぱい！</p>
   </header>
 
+
+  <!-- メイン -->
   <main>
 
-    <section>
-      <h2>イルカ</h2>
+    <!-- イントロ -->
+    <section class="intro">
+      <h2>海の仲間たちを知ろう！</h2>
+
       <p>
-        高い知能と優れたコミュニケーション能力を持つ海の生き物です。仲間と協力しながら群れで生活しています。
+        私たちの地球には、たくさんの海の生き物が暮らしています。
+        ここでは、身近な海の仲間たちについて紹介します。
       </p>
-      <img src="https://github.com/miyata09/Marine-Life-Guide/blob/main/cupcake.jpg?raw=true" alt="サンプル">
     </section>
 
-    <section>
-      <h2>ペンギン</h2>
+
+    <!-- 生き物一覧 -->
+    <section class="creatures">
+
+      <!-- イルカ -->
+      <article class="creature-card">
+
+        <img
+          src="https://github.com/miyata09/Marine-Life-Guide/blob/main/cupcake.jpg?raw=true"
+          alt="イルカのイメージ画像"
+        >
+
+        <div class="card-content">
+
+          <h2>🐬 イルカ</h2>
+
+          <p>
+            イルカは高い知能と優れたコミュニケーション能力を持つ
+            海の生き物です。
+            仲間と協力しながら群れで生活しています。
+          </p>
+
+          <span class="tag">知能が高い</span>
+
+        </div>
+      </article>
+
+
+      <!-- ペンギン -->
+      <article class="creature-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?auto=format&fit=crop&w=900&q=80"
+          alt="ペンギン"
+        >
+
+        <div class="card-content">
+
+          <h2>🐧 ペンギン</h2>
+
+          <p>
+            ペンギンは鳥の仲間ですが、空を飛ぶ代わりに
+            泳ぐことが得意です。
+            種類によって暮らす地域や大きさが異なります。
+          </p>
+
+          <span class="tag">泳ぎが得意</span>
+
+        </div>
+      </article>
+
+    </section>
+
+
+    <!-- 豆知識 -->
+    <section class="info-box">
+
+      <h2>🌏 海の豆知識</h2>
+
       <p>
-        鳥の仲間ですが、空を飛ぶ代わりに泳ぐことが得意です。種類によって暮らす地域や大きさが異なります。
+        地球の表面の約70％は海で覆われています。
+        海には私たちがまだ知らないたくさんの生き物が暮らしています。
+        もっと海のことを知って、大切にしていきましょう！
       </p>
+
     </section>
 
   </main>
 
+
+  <!-- フッター -->
   <footer>
+
     <p>お問い合わせ：info@example.com</p>
 
     <div class="social-links">
@@ -115,8 +363,11 @@
       <a href="#">Instagram</a>
       <a href="#">Facebook</a>
     </div>
+
   </footer>
 
 </body>
 </html>
+
+
 
